@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panzo Shopping</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* HEADER */
+
+header{
+background:linear-gradient(90deg,#1c8f2e,#ff7b00);
+padding:20px;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffe600;
+}
+
+/* HERO */
+
+.hero{
+height:400px;
+background-image:url("https://images.unsplash.com/photo-1610348725531-843dff563e2c");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+background:rgba(0,0,0,0.6);
+padding:20px;
+border-radius:10px;
+}
+
+/* PRODUTOS */
+
+.produtos{
+padding:40px;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.card h3{
+padding:10px;
+}
+
+.card button{
+margin:10px;
+padding:10px 15px;
+border:none;
+background:#1c8f2e;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.card button:hover{
+background:#146621;
+}
+
+/* VIDEOS */
+
+.videos{
+padding:40px;
+background:#fff3e6;
+text-align:center;
+}
+
+.video-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+video{
+width:100%;
+border-radius:10px;
+}
+
+/* LOGIN */
+
+.login-area{
+padding:40px;
+text-align:center;
+}
+
+form{
+background:white;
+padding:30px;
+max-width:400px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+form button{
+width:100%;
+padding:10px;
+background:#ff7b00;
+border:none;
+color:white;
+border-radius:5px;
+font-size:16px;
+}
+
+form button:hover{
+background:#cc6200;
+}
+
+/* FOOTER */
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:600px){
+
+header{
+flex-direction:column;
+}
+
+.hero{
+height:250px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Panzo Shopping</div>
+
+<nav>
+<a href="#">Inicio</a>
+<a href="#produtos">Produtos</a>
+<a href="#videos">Receitas</a>
+<a href="#login">Login</a>
+</nav>
+
+</header>
+
+
+<section class="hero">
+<h1>Bem vindo ao Panzo Shopping<br>Os melhores alimentos frescos</h1>
+</section>
+
+
+<section class="produtos" id="produtos">
+
+<h2>Produtos em Destaque</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1574226516831-e1dff420e42e">
+<h3>Frutas Frescas</h3>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1604908176997-4318d5d73c7c">
+<h3>Vegetais Orgânicos</h3>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+<h3>Saladas Saudáveis</h3>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc">
+<h3>Pães Artesanais</h3>
+<button onclick="comprar()">Comprar</button>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="videos" id="videos">
+
+<h2>Vídeos de Comida</h2>
+
+<div class="video-grid">
+
+<video controls>
+<source src="https://cdn.coverr.co/videos/coverr-making-a-healthy-salad-1573/1080p.mp4">
+</video>
+
+<video controls>
+<source src="https://cdn.coverr.co/videos/coverr-fresh-vegetables-1575/1080p.mp4">
+</video>
+
+</div>
+
+</section>
+
+
+<section class="login-area" id="login">
+
+<h2>Login</h2>
+
+<form onsubmit="login(event)">
+
+<input type="email" placeholder="Email" required>
+
+<input type="password" placeholder="Senha" required>
+
+<button>Entrar</button>
+
+</form>
+
+<br><br>
+
+<h2>Criar Conta</h2>
+
+<form onsubmit="cadastro(event)">
+
+<input type="text" placeholder="Nome" required>
+
+<input type="email" placeholder="Email" required>
+
+<input type="password" placeholder="Senha" required>
+
+<button>Cadastrar</button>
+
+</form>
+
+</section>
+
+
+<footer>
+
+<p>Panzo Shopping © 2026 - Todos direitos reservados</p>
+
+</footer>
+
+
+
+<script>
+
+function comprar(){
+alert("Produto adicionado ao carrinho!");
+}
+
+function login(e){
+e.preventDefault()
+alert("Login realizado com sucesso!")
+}
+
+function cadastro(e){
+e.preventDefault()
+alert("Conta criada com sucesso!")
+}
+
+</script>
+
+
+</body>
+</html>
